@@ -1,0 +1,28 @@
+{
+  "name": "sakshi-letter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "vite": "^7.0.0",
+    "tailwindcss": "^4.1.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "framer-motion": "^12.0.0",
+    "gsap": "^3.13.0",
+    "three": "^0.180.0",
+    "@react-three/fiber": "^9.3.0",
+    "@react-three/drei": "^10.7.0",
+    "lenis": "^1.3.0",
+    "@fontsource/caveat": "^5.2.0",
+    "@fontsource/noto-sans-devanagari": "^5.2.0",
+    "@fontsource/noto-sans-jp": "^5.2.0",
+    "@fontsource/noto-sans-kr": "^5.2.0",
+    "@fontsource/noto-sans-sc": "^5.2.0"
+  }
+}

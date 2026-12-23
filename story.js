@@ -1,0 +1,39 @@
+﻿const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const svg=(v,s,c='')=>'<svg aria-hidden="true" class="'+c+'" viewBox="'+v+'">'+s+'</svg>'
+const g=(x,y,k,s,r=0,c='')=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><g class="${c}">${s}</g></g>`
+const path=(d,f='none',a='')=>`<path d="${d}" fill="${f}" ${a}/>`
+const e=(x,y,a,b,f='#423430',extra='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${extra}/>`
+const label=(x,y,size,t)=>`<text x="${x}" y="${y}" style="font-size:${size}px">${t}</text>`
+const pink='#f39b9c',white='#fffdf6',dark='#3c3432'
+const heart=path('M0 14Q-33 -9 -16 -16Q-5 -20 0 -10Q10 -25 20 -14Q30 -5 0 14Z',pink)
+const star=path('M0 -20Q1 -1 14 0Q1 1 0 20Q-2 2 -14 0Q-2 -1 0 -20Z','#ffda76')
+const leaves=path('M0 0Q-37 -2 -39 -30Q-11 -30 0 0Q13 -40 38 -39Q40 -13 0 0','#abc296')+path('M-26 -19L0 0L26 -27')
+const flower=(color=white)=>many(6,i=>g(0,0,1,e(0,-20,11,19,color),60*i))+e(0,0,11,10,'#ffcc65')
+const sprig=path('M0 0Q-19 -62 8 -132')+g(-5,-32,1,leaves,8)+g(-4,-72,.73,leaves,-8)+g(8,-132,1,flower(pink),9)
+const corner=g(40,17,1,sprig,158)+g(10,20,.8,sprig,113)+g(120,20,.83,flower(),10)+g(158,66,.54,leaves,130)+g(90,112,.64,star)+g(17,163,.55,flower('#cbbbe4'))+g(195,25,.7,heart,20)
+const face=(sad=false)=>g(0,0,1,e(-69,-55,32,31,dark)+e(68,-55,32,32,dark)+path('M-100 9C-94 -100 82 -109 100 6C120 105 -118 106 -100 9Z',white)+[-1,1].map(i=>g(i*43,9,1,e(0,0,23,29,dark)+g(-3*i,-3,1,e(0,0,10,13,'#281f20')+e(-3,-6,4.6,5,white,'stroke="none"')+e(4,4,2,2,white,'stroke="none"'),0,'blink'),-i*32)+g(i*69,34,1,e(0,0,16,8,'#ffb3af','stroke="none"')+path('M-7 3L-4 -3M0 3L3 -3M6 3L9 -3','none','stroke="#de827a" stroke-width="2"'))).join('')+path('M-8 19Q0 14 8 19Q0 31 -8 19',dark)+path(sad?'M-9 38Q0 27 9 38':'M-8 32Q0 40 8 32')+path('M-51 -30Q-41 -27 -34 -36M31 -35Q39 -27 48 -31M-13 -70L-22 -85Q-7 -83 0 -71Q1 -85 12 -85L9 -72'),-6)
+const paw=e(0,0,23,38,dark)+e(0,3,12,10,'#dfa39c')+[-1,0,1].map(i=>e(i*11,-14+Math.abs(i)*5,4,5,'#dfa39c')).join('')
+const bear=e(0,56,81,85,white)+g(0,-36,.88,face())+g(-58,104,.9,paw,18)+g(58,104,.9,paw,-18)
+const sign=g(173,203,1,path('M-9 22H8V163H-9Z','#cf996f')+path('M-116 -47L112 -49L116 42L-114 47Z','#fff9df')+label(0,13,41,'Um... Sakshi?')+path('M-28 25Q22 19 85 24','none','stroke="#df8e85"'),-9)
+const envelope=path('M99 300Q292 295 501 301L503 499Q292 505 98 499Z','#ffd6c8')+path('M99 302L306 453L501 302','#efafa4')+path('M99 497L263 377Q296 354 331 375L502 499Q300 505 99 497Z','#ffcabc')+path('M112 491Q280 496 489 490','none','stroke="#dc998b" stroke-width="2" stroke-dasharray="6 6"')+`<g class="flap">${path('M99 300Q300 296 501 301L320 427Q301 441 281 428Z','#ffdbcd')+path('M118 304L290 421Q301 427 313 420L483 305','none','stroke="#cf897c" stroke-width="2" stroke-dasharray="6 6"')+g(302,419,1.44,heart,-6)}</g>`
+const hero=svg('0 0 600 606',`<defs><filter id="pencil" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence baseFrequency=".048" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4"/></filter><clipPath id="peek"><rect width="600" height="320"/></clipPath></defs>
+<g class="art">${g(64,123,.95,star,12,'spark')+g(119,90,.58,heart,-20)+g(494,99,.83,heart,19,'bob')+g(551,186,.66,star)+g(32,271,.5,star)+g(356,63,.55,star)+path('M234 111l-13 -15M250 102l-5 -21M497 194l15 -14M504 207l20 -5')}
+<g clip-path="url(#peek)"><g class="peek">${e(357,302,99,80,white)+g(363,200,1.06,face(),7,'bob')+g(475,246,1,paw,23,'wave')+sign+g(189,274,1,e(0,0,27,19,dark)+path('M-16 -6l5 7M-5 -10l5 7','none','stroke="#94837c"'),-16)}</g></g>
+${g(102,468,.84,sprig,-22)+g(481,485,.91,sprig,26)+g(525,385,.63,flower('#cbbbe4'))}
+<g class="paper">${envelope}</g>${g(110,486,.86,flower())+g(75,497,.55,leaves,-31)+g(494,489,.68,flower('#f29ca1'))+g(527,487,.64,leaves,21)+g(551,304,.83,star,-6,'spark')+g(47,417,.58,heart,-20)}
+</g>${label(284,566,32,'I made something for you.')+path('M467 559Q528 551 526 515L516 529M526 515L536 527','none','stroke-width="2.5"')}`)
+const ink=(t,delay=0)=>'<p class="ink">'+t.split(' ').map((w,i)=>'<span style="--d:'+(delay+i*.098)+'s">'+w+'</span>').join(' ')+'</p>'
+const bubble=(x,y,text)=>g(x,y,1,path('M-73 -6 Q-70 -32 2 -32 Q73 -33 75 -3 Q80 20 46 23 L54 39 L22 26 Q-78 34 -73 -6Z',white,'stroke-width="2.5"')+label(0,7,23,text),-6,'whisper')
+const comic=svg('0 0 550 405',g(265,197,1.13,bear)+bubble(102,55,'let me try…')+g(227,270,1,path('M-105 -80L95 -87L104 85L-106 80Z',white)+g(0,0,1,path('M-67 -39Q85 77 54 -23T-53 26T13 -53T-24 61T78 8T-77 -8T53 33','none','stroke="#ae79a1" stroke-width="6"'),0,'oops')+g(0,0,1,path('M5 64Q-22 30 4 -21','none','class="stem" pathLength="1"')+g(-4,42,.75,leaves,10)+g(4,-23,1,flower(pink),13),0,'yay'),-6,'sheet')+g(371,239,1,path('M-85 34L58 -72L71 -56L-73 49L-99 55Z','#ffcf76')+e(0,0,30,24,dark),0,'pencil')+e(117,268,25,23,dark)+g(0,0,1,label(78,124,34,'oops...')+path('M251 195q12 -18 28 -2','none','stroke-width="5"'),0,'oops')+g(435,107,1,label(9,0,34,'ta-da!')+g(15,43,1,star),11,'yay'))
+const garden=svg('0 0 850 365',path('M8 306Q219 280 426 305T842 300','none','stroke="#80936b"')+g(447,179,.92,bear,-7)+bubble(292,55,'psst… look!')+g(520,30,.6,star,0,'spark')+g(571,54,.4,star,0,'spark')+many(17,i=>g(28+i*49,310+10*Math.sin(i),i>6&&i<11?.28:.51+.45*Math.sin(i*12.3)**2,sprig.replace(pink,[white,pink,'#d2bde9','#ffda79'][i%4]),Math.sin(i*4)*15,'grow').replace('class="grow"','class="grow" style="--delay:'+(Math.abs(8-i)*.2+.45)+'s"')))
+const scenes=[
+['header','',svg('0 0 230 215',corner,'corner tl')+svg('0 0 230 215',corner,'corner br')+svg('0 0 170 145',path('M5 16Q107 14 69 64T60 34Q89 22 118 82','none','stroke-dasharray="5 9" stroke-width="2"')+g(123,95,.91,flower('#cfbee8')),'corner tr')+svg('0 0 160 175',g(56,169,.82,sprig,22)+g(116,104,.66,star),'corner bl')+'<button class="cover" disabled aria-label="Um... Sakshi? I made something for you. Open the envelope">'+hero+'</button>'],
+['section','apology','<article class="letter" tabindex="-1">'+svg('-110 -110 220 200',face(true))+ink("I know I don't always get things right. Sometimes I overthink, sometimes I express myself poorly, and sometimes my intentions get lost in my words.")+ink("But that doesn't excuse anything. I'm genuinely sorry if I made you uncomfortable or upset.",2.65)+'</article>'],
+['section','comic','<button disabled aria-label="Replay the panda drawing a flower">'+comic+'<div class="yay">Not perfect, but sincerely meant.<small>↻ &nbsp; replay</small></div></button>'],
+['section','quiet',many(13,i=>`<i class="petal" style="left:${i*8}%;animation-delay:-${i*3.3}s"></i>`)+'<article class="letter">'+svg('-50 -55 100 110',g(0,0,1,flower('#e2cee7'),15,'bob'))+ink("I don't expect you to feel a certain way, and I'm not asking you to forget anything. I just wanted you to know that your feelings matter to me, and I'll try to do better.")+'</article>'],
+['section','garden','<div><p>Take your time. And please take care of yourself, Sakshi.</p>'+garden+'</div>'],
+['section','end','<div class="stage"><div class="light"></div>'+many(42,i=>`<i aria-hidden="true" class="mote" style="left:${(i*37)%100}%;top:${(i*67)%87}%;animation-delay:-${i*.61}s"></i>`)+'<div class="lotus-frames" aria-hidden="true"><img src="./bud.png" alt=""><img src="./unfolding.png" alt=""><img src="./bloom.png" alt=""></div><div class="lotus" role="img" aria-label="A white lotus with a curved stem and two sage leaves, formed from apologies in ten languages"></div><div class="closing">'+svg('-130 -150 260 310',bear+path('M0 64Q-64 -3 50 3Q65 49 0 64','#fff2eb')+e(-32,49,21,16,dark)+e(36,49,21,16,dark))+"I could say it in a hundred different languages, but what matters is that I genuinely mean it.<strong>I'm sorry, Sakshi. 🤍</strong>— Rohan</div></div>"]]
+window.scenes=scenes
+
+
+

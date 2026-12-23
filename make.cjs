@@ -1,0 +1,6 @@
+﻿const fs=require('fs'),read=f=>fs.readFileSync(f,'utf8').replace(/^\uFEFF/,'')
+const head=read('index.html').split('<script')[0].replace('<link rel="stylesheet" href="./paper.css">','<style>'+read('paper.css')+'</style>')
+const js=['story.js','bloom.js','render.js','control.js'].map(read).join('\n;\n')
+ .replace(/src="\.\/(bud|unfolding|bloom)\.png"/g,(_,name)=>'src="data:image/png;base64,'+fs.readFileSync(name+'.png').toString('base64')+'"')
+for(const [file,start] of [['Open Letter.html',0],['Finale.html',5]])
+ fs.writeFileSync(file,head+'<script>'+js+'\n;window.book.offline('+start+')</script></body></html>')
